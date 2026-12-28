@@ -1,0 +1,40 @@
+{
+  "name": "cs-labs",
+  "version": "1.0.0",
+  "private": true,
+  "author": "George (https://github.com/zfw3842415)",
+  "homepage": "https://zfw3842415.github.io/cs-labs/",
+  "repository": "github:zfw3842415/cs-labs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && tsx scripts/prerender.tsx && vite build --mode offline && node scripts/standalone.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "index": "node --import tsx scripts/index.mjs",
+    "check:release": "node scripts/check-release.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "preview:all": "node scripts/preview-all.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/roboto-flex": "^5.2.5",
+    "clsx": "^2.1.1",
+    "embla-carousel": "8.6.0",
+    "embla-carousel-react": "8.6.0",
+    "lucide-react": "^0.562.0",
+    "radix-ui": "^1.4.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "sonner": "^2.0.7",
+    "tailwind-merge": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.2",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  },
+  "description": "A searchable, interactive guide to four computer science courses"
+}
