@@ -68,6 +68,14 @@ test('Search accepts the current technology names, aliases and section numbers',
   assert.ok(findEntries('A.1').every(x=>displayId(x.id)==='A.1'))
   assert.equal(findEntries('不存在的标签 7820').length,0)
 })
+test('A rollout search opens the Kubernetes workbench first and offers the companion lesson',()=>{
+  const matches=findEntries('K8s 滚动更新')
+  assert.deepEqual(matches.map(x=>[x.kind,x.path]),[
+    ['lab','workbench/kube/rollout'],
+    ['lesson','lesson/k5.5'],
+  ])
+  assert.equal(link(matches[0].course,matches[0].path),'https://zfw3842415.github.io/container-lab/#/workbench/kube/rollout')
+})
 test('The container book indexes Docker, Compose and Kubernetes independently',()=>{
   for(const [q,track,count] of [['Docker','docker',5],['Compose','compose',6],['K8s','kube',6]] as const){
     const hits=findEntries(q,'','lab')

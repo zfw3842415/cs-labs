@@ -135,10 +135,12 @@ export function Directory({volume,close,returnTo,lastId}:{volume:Volume,lastId?:
               <Cover volume={volume} index={library.indexOf(volume)}/>
             </div>
             <h3>{course.name}</h3>
-            <p>{course.description}</p>
+            <p>{course.description.match(/[^，、]+[，、]?/g)?.map((phrase,i)=>
+              <span key={i}>{phrase}</span>
+            )}</p>
             <a href={link(course,last?.path??lessons[0].path)}>
               <small>{last?'接着上次阅读':'从第一节开始'}</small>
-              <strong>{(last??lessons[0]).name}<ArrowRight size={18}/></strong>
+              <strong><span>{(last??lessons[0]).name}</span><ArrowRight size={18}/></strong>
             </a>
           </div>
         </div>

@@ -3,7 +3,7 @@ import catalog from './catalog.json'
 export const courses = [
   {id:'compilers',slug:'dragon-book-lab',name:'编译原理',english:'Compilers',mark:'COMPILERS',aliases:'编译器 dragon book 龙书',contents:'learn/1.1',description:'从源代码到目标指令，观察词法、语法分析和优化过程。'},
   {id:'systems',slug:'csapp-lab',name:'计算机系统',english:'Computer Systems',mark:'CS:APP',aliases:'深入理解计算机系统 cs:app csapp',contents:'learn/1.1',description:'跟踪一条指令，理解处理器、存储层次和并发。'},
-  {id:'kernel',slug:'kernel-lab',name:'Linux 内核',english:'Linux Kernel',mark:'LINUX KERNEL',aliases:'深入Linux内核架构 操作系统 os',contents:'course',description:'跟随一次系统调用，进入调度、虚拟内存和文件系统。'},
+  {id:'kernel',slug:'kernel-lab',name:'Linux 内核',english:'Linux Kernel',mark:'LINUX KERNEL',aliases:'深入Linux内核架构 操作系统 os',contents:'course',description:'跟随一次系统调用，了解进程调度、虚拟内存和文件系统。'},
   {id:'containers',slug:'container-lab',name:'Docker 与 Kubernetes',english:'Cloud Native',mark:'CONTAINERS',aliases:'容器 云原生 集群 dockyard',contents:'courses',description:'构建容器镜像，用 Compose 编排服务，再部署到 Kubernetes。'},
 ] as const
 
