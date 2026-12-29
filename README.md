@@ -56,3 +56,9 @@ GitHub Pages 以 `gh-pages` 分支根目录为发布目录。仅将通过校验�
 导航与色彩参考 [Material Design 3](https://m3.material.io/)。交互构思参考 Scrolltide 的 [Bookshelf](https://www.scrolltide.co/templates/bookshelf)、[Quarto](https://www.scrolltide.co/components/quarto) 和 [Scroll Key](https://www.scrolltide.co/components/scroll-key)。字体、图标和依赖的许可信息见 [第三方声明](THIRD_PARTY_NOTICES.txt)。
 
 由 [George · @zfw3842415](https://github.com/zfw3842415) 制作。
+
+## 阅读配乐
+
+顶栏的音符按钮打开配乐面板。点一首曲目开始循环，再点一次暂停。收起面板或切换章节不会中断播放。支持静音、音量调节和 15、30、60 分钟定时暂停。全新页面默认安静，音量和静音偏好仅保存在本机。当前标签页会记住暂停的位置。
+
+《纸上微光》《窗边》《夜航》用 OpenAI Sound 为 CS Labs 创作，经过响度匹配和循环接缝处理。在线版只在点播时加载所选音轨。离线 HTML 包含三首曲目，断网也能播放。构建时根据 src/reading-tracks.json 校验音轨内容。

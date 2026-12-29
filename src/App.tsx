@@ -1,3 +1,4 @@
+import {ReadingMusic} from './components/ReadingMusic'
 import {useEffect,useRef,useState} from 'react'
 import {ArrowUpRight,BookMarked,BookOpen,FlaskConical,Github,Monitor,Moon,Search,Sun} from 'lucide-react'
 import {Toaster,toast} from 'sonner'
@@ -65,6 +66,7 @@ function AppHeader({page,search}:{page:string,search:()=>void}){
       </nav>
       <div className="head-tools">
         {page!=='home'&&<button className="icon-btn" title="全站搜索" aria-label="全站搜索" onClick={search}><Search/></button>}
+        <ReadingMusic/>
         <Theme/>
         <span className="pipe"/>
         <a className="icon-btn" href={source+'cs-labs'} target="_blank" rel="noreferrer" aria-label="GitHub 项目源码" title="GitHub 项目源码"><Github/></a>
