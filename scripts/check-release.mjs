@@ -7,7 +7,7 @@ import {resolve} from 'node:path'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
 const read=path=>readFileSync(resolve(root,path))
-const pairs=['dragon-book-lab','csapp-lab','kernel-lab','container-lab']
+const pairs=['dragon-book-lab','csapp-lab','kernel-lab','container-lab','code-lab']
 const publicFiles=readdirSync(resolve(root,'dist'),{recursive:true,withFileTypes:true})
  .filter(x=>x.isFile()).map(x=>resolve(x.parentPath,x.name).slice(root.length+5).replaceAll('\\','/'))
 const allowed=new Set(['.nojekyll','index.html','offline.html','THIRD_PARTY_NOTICES.txt','mark.svg'])
@@ -29,7 +29,7 @@ for(const file of ['index.html','offline.html']){
   if(file==='offline.html')assert.ok(!/(src|href)="\.\//.test(html),'Offline file depends on local resources')
   else{
     for (const m of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g))assert.ok(publicFiles.includes(m[1]),m[1])
-    assert.equal((html.match(/class="book-link"/g)||[]).length,4)
+    assert.equal((html.match(/class="book-link"/g)||[]).length,5)
     for(const path of pairs)assert.ok(html.includes('href="https://zfw3842415.github.io/'+path+'/"'))
   }
 }

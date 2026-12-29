@@ -204,7 +204,26 @@ function Containers() {
   </>
 }
 
-const plates={compilers:Dragon,systems:Chip,kernel:Penguin,containers:Containers}
+function Telegraph(){
+ return <>
+ <g fill="none" stroke="#64c5b1" strokeWidth="2.5">
+  {[0,1,2,3,4].map(i=><path key={i} d={'M-8 '+(90+18*i)+'h'+(41+12*i)+'l25 25H125 M329 '+(34+19*i)+'h-'+(54+7*i)+'l-24 24H204'}/>)}
+  <path d="M9 59h73l33 33M202 172h48l32 -32h54M12 234h69l26 -26h28m38 0h34l25 24h114M218 259h103"/>
+ </g>
+ <g fill="#fcdb66">{[[57,59],[57,150],[64,223],[255,50],[272,151],[219,259],[242,210],[87,75]].map(([x,y])=><circle key={x+'-'+y} cx={x} cy={y} r="5.5"/>)}</g>
+ <g transform="translate(163 119)">
+  <g stroke="#f9d65e" strokeWidth="5" strokeLinecap="round" className="code-rays">
+   {Array.from({length:13},(_,i)=><path key={i} transform={'rotate('+(i*21-126)+')'} d={i%2?'M0 -69v-8':'M0 -69v-19'}/>)}
+  </g>
+  <path d="M-26 77C-26 46 -57 43 -57 0a57 57 0 1 1 114 0C57 43 26 46 26 77Z" fill="#ffcb46" stroke="#112d35" strokeWidth="6"/>
+  <path d="M-31 -15q5 -15 21 -19" fill="none" stroke="#fff1b2" strokeLinecap="round" strokeWidth="10"/>
+  <path d="M-10 78l-12 -81 15 15 8 -15 9 15 13 -15 -12 81" fill="none" stroke="#663e1e" strokeWidth="4" strokeLinejoin="round"/>
+  <path d="M-22 84v21l12 12h20l12 -12V84" fill="#ff8a55" stroke="#112d35" strokeWidth="4"/>
+  {[74,86,98].map(y=><rect x="-30" y={y} rx="6" width="60" height="12" key={y} fill="#fff5dc" stroke="#112d35" strokeWidth="3"/>)}
+ </g>
+ </>
+}
+const plates={compilers:Dragon,systems:Chip,kernel:Penguin,containers:Containers,code:Telegraph}
 export function Print({id}:{id:CourseId}) {
   const Plate=plates[id]
   return <svg viewBox="0 0 320 300" className="print" aria-hidden="true">

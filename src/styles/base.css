@@ -17,6 +17,8 @@
   --accent:#afceff;--on-accent:#052e6f;--selected:#1d3f6e;--selected-text:#d6e5ff;
   --shade:0 10px 50px #0005,0 2px 3px #0004;
 }
+[data-color=code]{--pigment:#135357;--pastel:#d6efee;--dye:#104f53}
+.dark [data-color=code]{--pigment:#7ce1d8;--pastel:#173b40;--dye:#a5f1e8}
 [data-color=compilers]{--pigment:#2264d9;--pastel:#e2ecff;--dye:#144da5}
 [data-color=systems]{--pigment:#e34835;--pastel:#ffebe5;--dye:#a33217}
 [data-color=kernel]{--pigment:#efa900;--pastel:#fff1c3;--dye:#734909}

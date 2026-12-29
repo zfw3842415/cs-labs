@@ -3,7 +3,7 @@ import {fileURLToPath} from 'node:url'
 import {resolve,extname} from 'node:path'
 import {createReadStream,statSync} from 'node:fs'
 const root=resolve(fileURLToPath(new URL('../',import.meta.url)),process.env.COURSE_ROOT||'..')
-const projects=new Map([['cs-labs','cs-labs'],['dragon-book-lab','dragon-book'],['csapp-lab','csapp-lab'],['kernel-lab','kernel-lab'],['container-lab','container-lab']])
+const projects=new Map([['cs-labs','cs-labs'],['dragon-book-lab','dragon-book'],['csapp-lab','csapp-lab'],['kernel-lab','kernel-lab'],['container-lab','container-lab'],['code-lab','code-lab']])
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.txt':'text/plain;charset=utf-8','.zip':'application/zip'}
 const port=5217
 const server=createServer((req,res)=>{

@@ -1,9 +1,9 @@
 import {useEffect, useState} from 'react'
-import {ArrowRight, ArrowUpRight, Bookmark, BookOpen, Braces, Boxes, ChevronDown, ChevronRight, Clock3, Cpu, FlaskConical, Layers3, MemoryStick, Network, Search, SquareTerminal, Workflow, X} from 'lucide-react'
+import {ArrowRight, ArrowUpRight, Bookmark, BookOpen, Binary, Radio, Braces, Boxes, ChevronDown, ChevronRight, Clock3, Cpu, FlaskConical, Layers3, MemoryStick, Network, Search, SquareTerminal, Workflow, X} from 'lucide-react'
 import {Empty,Filters,Result} from './Dialogs'
 import {experiments,featured,findEntries,link, type Progress} from './model'
 
-const badges=[Braces,Cpu,Clock3,Boxes,Workflow,Layers3,MemoryStick,Network,SquareTerminal]
+const badges=[Braces,Cpu,Clock3,Boxes,Binary,Radio,Workflow,Layers3,MemoryStick,Network,SquareTerminal]
 export function Picks({full=false}:{full?:boolean}) {
   return <section className="picks" aria-label="精选实验">
     <div className="section-top">
@@ -11,7 +11,7 @@ export function Picks({full=false}:{full?:boolean}) {
       {!full&&<a className="text-link" href="#/labs">查看全部 {experiments.length} 个实验 <ArrowRight size={18}/></a>}
     </div>
     <div className="lab-grid">
-      {featured.slice(0,full?9:4).map(({entry:x,title,description},i)=>{
+      {featured.slice(0,full?featured.length:6).map(({entry:x,title,description},i)=>{
         const Icon=badges[i]
         return <a className="project" key={x.key} data-color={x.course.id} href={link(x.course,x.path)}>
           <span className="project-symbol"><Icon strokeWidth={1.8} size={25}/></span>

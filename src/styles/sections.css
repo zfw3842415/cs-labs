@@ -37,7 +37,7 @@
 .tour-dial output{min-width:2ch;font-weight:620;font-size:19px;color:var(--dye);font-variant-numeric:tabular-nums}
 .picks{margin-top:64px}
 .lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
-.progress-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.progress-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .progress-card{position:relative;border-radius:var(--r-panel);background:var(--tint);padding:24px;
  transition:background .25s,transform .4s var(--ease);overflow:hidden;font-variant-numeric:tabular-nums}
 .project{
@@ -136,4 +136,7 @@ progress::-moz-progress-bar{background:var(--pigment)}
  .progress-card h3{margin-bottom:13px}.progress-card progress{margin-bottom:14px}
  .study-row{margin-top:32px}
 }
+@media(max-width:510px){.stages button svg{display:none}}
+@media(min-width:1001px) and (max-width:1220px){.progress-cards .progress-card{padding:17px 14px}.progress-card h3{font-size:15px;overflow-wrap:anywhere}}
+@media(min-width:561px) and (max-width:1000px){.progress-card:last-child{grid-column:1/-1}}
 @media(max-width:389px){.stages button svg{display:none}.tour-dial{gap:8px}.run-trace span{font-size:11px}.frame-copy h3{font-size:22px}.tour-arrows button{min-width:35px;height:35px}.section-top h2{font-size:19px}}

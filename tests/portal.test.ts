@@ -5,28 +5,29 @@ import {createElement} from 'react'
 import {App} from '../src/App'
 import {courses,displayId,experiments,featured,findEntries,lessons,library,link,parseRoute,progressFor} from '../src/model'
 
-test('Four volumes share a Pages origin and have unique published destinations',()=>{
+test('Five volumes share a Pages origin and have unique published destinations',()=>{
   assert.deepEqual(courses.map(c=>link(c)),[
     'https://zfw3842415.github.io/dragon-book-lab/',
     'https://zfw3842415.github.io/csapp-lab/',
     'https://zfw3842415.github.io/kernel-lab/',
     'https://zfw3842415.github.io/container-lab/',
+    'https://zfw3842415.github.io/code-lab/',
   ])
-  assert.equal(new Set(library.map(v=>v.key)).size,4)
+  assert.equal(new Set(library.map(v=>v.key)).size,5)
 })
 test('The non-JavaScript shelf exposes all destinations',()=>{
   const html=renderToStaticMarkup(createElement(App))
   for(const c of courses)assert.ok(html.includes('href="'+link(c)+'"'))
-  assert.equal((html.match(/class="binding"/g)||[]).length,4)
+  assert.equal((html.match(/class="binding"/g)||[]).length,5)
   assert.ok(html.includes('https://github.com/zfw3842415/cs-labs'))
 })
-test('Catalog matches all four course inventories',()=>{
+test('Catalog matches all five course inventories',()=>{
   assert.deepEqual(library.map(v=>[v.chapters.length,v.lessons.length,v.experiments.length]),[
-    [14,106,107],[13,107,108],[25,147,10],[24,105,17],
+    [14,106,107],[13,107,108],[25,147,10],[24,105,17],[25,75,25],
   ])
-  assert.equal(lessons.length,465)
-  assert.equal(experiments.length,242)
-  assert.equal(new Set([...lessons,...experiments].map(x=>x.key)).size,707)
+  assert.equal(lessons.length,540)
+  assert.equal(experiments.length,267)
+  assert.equal(new Set([...lessons,...experiments].map(x=>x.key)).size,807)
 })
 test('Every indexed section belongs to the intended route and topic group',()=>{
   for(const [i,volume] of library.entries()){
@@ -46,6 +47,7 @@ test('All experiments use supported course routes',()=>{
   for(const x of experiments){
     const v=library.find(item=>item.course===x.course)!
     if(x.course.id==='containers') assert.match(x.path,/^workbench\/(docker|kube|compose)\/[a-z]+$/)
+    else if(x.course.id==='code')assert.ok(v.chapters.some(c=>'lab/'+c.id===x.path))
     else if(x.course.id==='kernel')assert.match(x.path,/^lab\/[a-z]+$/)
     else {
       const [section,id,activity]=x.path.split('/')
@@ -54,8 +56,8 @@ test('All experiments use supported course routes',()=>{
       assert.ok(activity==='demo'||activity==='workbench')
     }
   }
-  assert.equal(new Set(featured.map(x=>x.entry.key)).size,9)
-  assert.equal(new Set(featured.map(x=>x.entry.course.id)).size,4)
+  assert.equal(new Set(featured.map(x=>x.entry.key)).size,11)
+  assert.equal(new Set(featured.map(x=>x.entry.course.id)).size,5)
 })
 test('Search accepts the current technology names, aliases and section numbers',()=>{
   assert.deepEqual(findEntries('   K8S  '),findEntries('Kubernetes'))
@@ -114,4 +116,19 @@ test('Unsupported hashes and invalid filter IDs do not become URLs',()=>{
   assert.deepEqual(parseRoute('#/study'),{page:'study',courseId:''})
   assert.equal(parseRoute('#/labs/other').courseId,'')
   assert.equal(parseRoute('#/https://example.org').page,'home')
+})
+
+test('编码的 25 个实验和 75 个小节可以检索并从书架直达，学习记录只引用有效小节',()=>{
+  const book=library.find(x=>x.key==='code-lab.study.v1')!
+  assert.ok(book)
+  assert.equal(findEntries('Charles Petzold','code').length,100)
+  assert.equal(findEntries('摩尔斯码','code')[0].path,'lesson/1.2')
+  assert.equal(findEntries('莫尔斯码','code','lab')[0]?.path,'lab/1')
+  assert.equal(findEntries('UTF-8','code','lesson')[0].path,'lesson/20.3')
+  assert.equal(findEntries('编码 加法器','code','lab')[0].path,'lab/12')
+  assert.deepEqual(parseRoute('#/labs/code'),{page:'labs',courseId:'code'})
+  const progress=progressFor(book,JSON.stringify({recent:['17.1','22.1'],done:['25.3','24.1','26.1'],saved:['1.1'],notes:{'17.1':'ignored'}}))
+  assert.deepEqual(progress.done.map(x=>x.id),['25.3','24.1'])
+  assert.deepEqual(progress.recent.map(x=>x.path),['lesson/17.1','lesson/22.1'])
+  assert.equal(link(progress.saved[0].course,progress.saved[0].path),'https://zfw3842415.github.io/code-lab/#/lesson/1.1')
 })

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const siblings = resolve(root, process.env.COURSE_ROOT || '..')
-const projects = ['dragon-book', 'csapp-lab', 'kernel-lab', 'container-lab']
+const projects = ['dragon-book', 'csapp-lab', 'kernel-lab', 'container-lab','code-lab']
 const extract = [
   ...Array(2).fill(`
     import {chapters} from './src/course/index.ts'
@@ -42,13 +42,18 @@ const extract = [
       })
     }))
     const labs = missions.map(x=>({path:'workbench/'+x.track+'/'+x.id,name:books[x.track].name+' · '+x.label,tags:[x.objective]}))
+  `,
+  `
+    import {chapters} from './src/course/index.ts'
+    const groups=chapters.map(c=>({id:String(c.id),title:c.title,lessons:c.units.map(u=>({id:u.id,name:u.title,tags:[...u.tags,c.lab]}))}))
+    const labs=chapters.map(c=>({path:'lab/'+c.id,name:c.lab,tags:[c.title,...c.units.flatMap(u=>u.tags)]}))
   `
 ]
 const exported = projects.map((project,i)=>{
   const cwd=resolve(siblings,project)
   const store=readFileSync(resolve(cwd,i<2?'src/lib/record.ts':'src/store.ts'),'utf8')
   const key=store.match(/(?:^|\n)(?:export )?const (?:key|storeName|storageKey)\s*=\s*'([.a-z0-9-]+)'/)?.[1]
-  assert.match(key,i===3 ? /^dockyard-[.a-z0-9-]+$/ : /^(dragon|csapp|kernel-lab)[.-].*study/)
+  assert.match(key,i===3 ? /^dockyard-[.a-z0-9-]+$/ : /^(dragon|csapp|kernel-lab|code-lab)[.-].*study/)
   const source = extract[i]+'\nprocess.stdout.write(JSON.stringify({groups,labs}))'
   const {groups,labs} = JSON.parse(execFileSync(process.execPath,
     ['--import','tsx','--input-type=module','-e',source],{cwd,encoding:'utf8'}))

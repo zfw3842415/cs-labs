@@ -5,6 +5,7 @@ export const courses = [
   {id:'systems',slug:'csapp-lab',name:'计算机系统',english:'Computer Systems',mark:'CS:APP',aliases:'深入理解计算机系统 cs:app csapp',contents:'learn/1.1',description:'跟踪一条指令，理解处理器、存储层次和并发。'},
   {id:'kernel',slug:'kernel-lab',name:'Linux 内核',english:'Linux Kernel',mark:'LINUX KERNEL',aliases:'深入Linux内核架构 操作系统 os',contents:'course',description:'跟随一次系统调用，了解进程调度、虚拟内存和文件系统。'},
   {id:'containers',slug:'container-lab',name:'Docker 与 Kubernetes',english:'Cloud Native',mark:'CONTAINERS',aliases:'容器 云原生 集群 dockyard',contents:'courses',description:'构建容器镜像，用 Compose 编排服务，再部署到 Kubernetes。'},
+  {id:'code',slug:'code-lab',name:'编码',english:'Code',mark:'CODE',aliases:'隐匿在计算机软硬件背后的语言 Charles Petzold 佩措尔德',contents:'course',description:'从电报码、开关和逻辑门出发，搭出一台计算机。'},
 ] as const
 
 export type Course = (typeof courses)[number]
@@ -61,6 +62,8 @@ const highlights = [
   ['systems/labs/4.1/workbench','运行 Y86-64 指令','单步执行汇编程序，观察寄存器和内存何时改变。'],
   ['kernel/lab/scheduler','谁拿到下一个时间片？','调整任务权重，观察 EEVDF 如何选择下一个任务。'],
   ['containers/workbench/kube/rollout','滚动更新 Kubernetes 应用','替换正在运行的副本，同时维持服务可用。'],
+  ['code/lab/12','追踪二进制进位','拨动八位开关，看进位如何从最低位传到最高位。'],
+  ['code/lab/1','用灯光发送电文','试着用点、划和停顿传出两个字母。'],
   ['compilers/labs/3.7/demo','从正则表达式到自动机','拼出非确定有限自动机，再把它转换成 DFA。'],
   ['systems/labs/6.4/demo','跟踪缓存命中','拆解内存地址，追踪每次读取会落到哪一组。'],
   ['kernel/lab/vm','翻译虚拟地址','走过多级页表，找到虚拟地址对应的物理页。'],
@@ -72,7 +75,7 @@ export const featured=highlights.map(([key,title,description])=>{
   if(!entry)throw new Error('Unknown lab '+key)
   return {entry,title,description}
 })
-const normalize=(s:string)=>s.normalize('NFKC').toLowerCase().replace(/k8s/g,'kubernetes')
+const normalize=(s:string)=>s.normalize('NFKC').toLowerCase().replace(/摩尔斯/g,'莫尔斯').replace(/k8s/g,'kubernetes')
   .replace(/cs:app/g,'csapp').replace(/docker\s*compose/g,'compose').replace(/docker\s*(?:与|和|&|\+)\s*kubernetes/g,'容器').replace(/容器与集群/g,'容器').replace(/高速缓存/g,'缓存')
   .replace(/cache(?![a-z])/g,'缓存').replace(/容器编排/g,'编排').replace(/\s+/g,' ').trim()
 const searchIndex=[...lessons,...experiments].map(entry=>{

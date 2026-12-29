@@ -36,5 +36,5 @@
     "typescript": "~5.9.3",
     "vite": "^7.3.0"
   },
-  "description": "A searchable, interactive guide to four computer science courses"
+  "description": "A searchable, interactive guide to five computer science courses"
 }

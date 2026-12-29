@@ -2,9 +2,9 @@
 
 [打开课程书架](https://zfw3842415.github.io/cs-labs/) · [实验室](https://zfw3842415.github.io/cs-labs/#/labs) · [我的学习](https://zfw3842415.github.io/cs-labs/#/study)
 
-同一行 `return n + 1;`，编译器、处理器、Linux 和容器集群分别做了什么？打开书架下方的「一个程序，四个视角」，修改输入，顺着编译、执行、传输和部署四步观察结果。每一步都能进入对应课程继续实验。
+同一行 `return n + 1;`，编译器、处理器、加法器、Linux 和容器集群分别做了什么？打开书架下方的「一个程序，五个视角」，修改输入，顺着编译、执行、电路、传输和部署五步观察结果。每一步都能进入对应课程继续实验。
 
-## 四门课怎么选
+## 五门课怎么选
 
 | 课程 | 从这里开始 | 小节 | 实验 | 源码 |
 | --- | --- | ---: | ---: | --- |
@@ -12,11 +12,12 @@
 | [计算机系统](https://zfw3842415.github.io/csapp-lab/) | [单步执行 Y86-64 程序](https://zfw3842415.github.io/csapp-lab/#/labs/4.1/workbench) | 107 | 108 | [csapp-lab](https://github.com/zfw3842415/csapp-lab) |
 | [Linux 内核](https://zfw3842415.github.io/kernel-lab/) | [调整 CPU 调度权重](https://zfw3842415.github.io/kernel-lab/#/lab/scheduler) | 147 | 10 | [kernel-lab](https://github.com/zfw3842415/kernel-lab) |
 | [Docker、Compose 与 Kubernetes](https://zfw3842415.github.io/container-lab/) | [安排多容器服务的启动顺序](https://zfw3842415.github.io/container-lab/#/workbench/compose/startup) | 105 | 17 | [container-lab](https://github.com/zfw3842415/container-lab) |
+| [编码](https://zfw3842415.github.io/code-lab/) | [追踪八位进位](https://zfw3842415.github.io/code-lab/#/lab/12) | 75 | 25 | [code-lab](https://github.com/zfw3842415/code-lab) |
 
 点击封面进入课程，点击封面下的小节数展开目录。用各站顶栏的九点菜单切换课程，或选「CS Labs 导航首页」回到书架。跨站链接保留原有的课程地址。
 
-- 按 `Ctrl K`、`⌘ K` 或 `/` 打开搜索。试试「缓存」「页表」「K8s」「Compose」。可按课程、小节和实验筛选，再用上下方向键和回车进入结果。
-- 在书架按 `1` 至 `4` 直达对应课程。按 `Esc` 关闭打开的搜索框、目录或菜单。
+- 按 `Ctrl K`、`⌘ K` 或 `/` 打开搜索。试试「摩尔斯码」「加法器」「缓存」「页表」「K8s」「Compose」。可按课程、小节和实验筛选，再用上下方向键和回车进入结果。
+- 在书架按 `1` 至 `5` 直达对应课程。按 `Esc` 关闭打开的搜索框、目录或菜单。
 - 「我的学习」根据同一浏览器、同一网站来源中的有效阅读记录显示进度。无需登录，书架不会上传笔记、书签或阅读记录。切换浏览器、设备或清除站点数据后，记录不会自动同步。
 
 ## 运行与维护
@@ -32,14 +33,14 @@ npm run check:release
 npm run preview
 ```
 
-构建命令生成有静态课程入口的 `dist/index.html` 和单文件版 `dist/offline.html`。后者可以离线浏览书架、搜索索引和运行四步演示，打开外部课程需要网络。公开构建不含书籍 PDF、账户数据和私有配置。
+构建命令生成有静态课程入口的 `dist/index.html` 和单文件版 `dist/offline.html`。后者可以离线浏览书架、搜索索引和运行五步演示，打开外部课程需要网络。公开构建不含书籍 PDF、账户数据和私有配置。
 
 ### 更新检索目录
 
-同一父目录下放置本项目及四个课程仓库。按上表顺序将课程目录命名为 `dragon-book`、`csapp-lab`、`kernel-lab`、`container-lab`，分别安装依赖。也可以将 `COURSE_ROOT` 指向这四个目录的父级。
+同一父目录下放置本项目及五个课程仓库。按上表顺序将课程目录命名为 `dragon-book`、`csapp-lab`、`kernel-lab`、`container-lab`、`code-lab`，分别安装依赖。也可以将 `COURSE_ROOT` 指向这五个目录的父级。
 
 - `npm run index` 从课程目录、专题与实验注册表生成 `src/catalog.json`。
-- `npm run index -- --check` 比对已提交索引与四门课当前内容。
+- `npm run index -- --check` 比对已提交索引与五门课当前内容。
 - 各仓库构建完成后，在书架项目执行 `npm run preview:all`，打开 [本机书架](http://127.0.0.1:5217/cs-labs/) 可在同一来源验证跳转、搜索与继续学习。单站预览默认链接线上课程。
 
 ### 发布与设计验收

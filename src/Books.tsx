@@ -64,6 +64,7 @@ export function Books({records,open}:{records:Progress[],open:(v:Volume)=>void})
       return <article key={course.id} className="volume" data-color={course.id}>
         <h2 className="sr-only">{course.name}</h2>
         <Book volume={volume} index={i}/>
+        {course.id==='code'&&<a className="book-note" href={link(course)}><strong>编码</strong><span>Charles Petzold</span><p>从莫尔斯电码到图形界面</p></a>}
         <div className="book-controls">
           <button className="catalog" aria-label={course.name+'目录，'+lessons.length+' 小节'} onClick={()=>open(volume)}>
             <List size={18}/><span><b>{lessons.length}</b> 小节</span><ChevronRight size={16}/>

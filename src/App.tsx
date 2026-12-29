@@ -114,7 +114,7 @@ export function App(){
       const combo=(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'
       if(!combo&&(e.metaKey||e.ctrlKey||e.shiftKey||(e.target instanceof Element&&e.target.closest('input,textarea,select,[contenteditable=true]'))))return
       if(combo||e.key==='/'){e.preventDefault();show('search');return}
-      if(route.page==='home'&&/^[1-4]$/.test(e.key)){
+      if(route.page==='home'&&/^[1-5]$/.test(e.key)){
         e.preventDefault()
         location.assign(link(courses[Number(e.key)-1]))
       }
@@ -130,7 +130,7 @@ export function App(){
         <div className="landing enter">
           <div className="masthead">
             <h1>计算机科学实验室</h1>
-            <p>从一行代码到云端服务，一步步看懂程序如何运行。</p>
+            <p>从一个比特到云端服务，一步步看懂程序如何运行。</p>
             <button className="search-bar" aria-keyshortcuts="Control+k Meta+k /" onClick={()=>show('search')} aria-haspopup="dialog">
               <Search size={23}/><span>搜索 {lessons.length} 个小节和 {experiments.length} 个实验</span><kbd>{isMac?'⌘':'Ctrl'} K</kbd>
             </button>
